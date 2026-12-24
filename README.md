@@ -12,7 +12,7 @@ by stars.
 
 The site is publicly available at:
 
-https://patternity.github.io/
+https://patternity.dev/
 
 It is deployed via **GitHub Pages** and served as a static website.
 
