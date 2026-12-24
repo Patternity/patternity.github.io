@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patternity</title>
+  <meta name="description" content="Patternity develops its work in public repositories: certified engineering knowledge for AI agents and tools for running them, engines for interactive interfaces and spaces, research software, and protocol specifications such as GhostSignal, Proof-of-Game and NDK.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Patternity">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Patternity: open research, protocols and software">
+  <meta property="og:description" content="Open research, protocols and software for AI agents and interactive systems.">
+  <meta property="og:url" content="https://patternity.github.io/">
+  <meta property="og:image" content="https://patternity.github.io/assets/og.png?v={{version_og}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Patternity: open research, protocols and software for AI agents and interactive systems.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="vk:image" content="https://patternity.github.io/assets/og.png?v={{version_og}}">
+  <meta name="theme-color" content="#120f33">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v={{version_css}}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="night">
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="28" height="28">Patternity</a>
+        <nav aria-label="Sections">
+          <a href="#repositories">Repositories</a>
+          <a href="#team">Team</a>
+          <a href="#principles">Principles</a>
+        </nav>
+        <a class="button light nav-cta" href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero shell engineering-grid" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow">Patternity · Open research and engineering</p>
+          <h1 id="hero-title" data-microbot-site="hero-heading">Open research, protocols and software for AI agents and interactive systems.</h1>
+          <p class="lead">Patternity develops its work in public repositories: certified engineering knowledge for AI agents and tools for running them, engines for interactive interfaces and spaces, research software, and protocol specifications such as GhostSignal, Proof-of-Game and NDK.</p>
+          <div class="actions">
+            <a class="button light" href="#repositories">Explore the repositories <span aria-hidden="true">→</span></a>
+            <a class="button outline-light" data-microbot-site="hero-edge" href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub organization <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="stack" aria-label="Newest and most starred repositories">
+          <div class="frame">
+          <span class="corner top-left" aria-hidden="true"></span>
+          <span class="corner top-right" aria-hidden="true"></span>
+          <span class="corner bottom-left" aria-hidden="true"></span>
+          <span class="corner bottom-right" aria-hidden="true"></span>
+          <div class="stack-cards">
+{{hero_cards}}
+          </div>
+          <div class="microbot-rail" data-microbot-site="stack-rail" aria-hidden="true"></div>
+          </div>
+          <figcaption class="caption"><span>github.com/Patternity</span><span>{{repo_count}} public repositories</span></figcaption>
+        </figure>
+
+{{team}}
+      </section>
+
+      <section class="protocols" id="repositories" aria-labelledby="repositories-title">
+        <div class="shell">
+          <p class="eyebrow">Repositories</p>
+          <h2 id="repositories-title">All public repositories, by stars</h2>
+          <div class="protocol-grid">
+{{repo_cards}}
+          </div>
+          <p class="generated">Built from the GitHub API on {{generated}}.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="shell principles" id="principles" aria-labelledby="principles-title">
+    <p class="eyebrow">Principles</p>
+    <h2 id="principles-title">How the protocols are designed</h2>
+    <p class="lead">The protocol specifications (GhostSignal, Proof-of-Game and NDK) are deterministic and reproducible, and evaluate processes rather than identities, outcomes or intent.</p>
+    <ul class="principle-grid">
+      <li class="card"><span class="chip violet">01</span><strong>Determinism over heuristics</strong></li>
+      <li class="card"><span class="chip blue">02</span><strong>Explicit trust boundaries</strong></li>
+      <li class="card"><span class="chip teal">03</span><strong>Off-chain computation, on-chain verification</strong></li>
+      <li class="card"><span class="chip violet">04</span><strong>Minimal and well-defined sensor surfaces</strong></li>
+      <li class="card"><span class="chip blue">05</span><strong>Immutability of published protocol semantics</strong></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="shell footer">
+      <p>© Patternity · Contact: <a href="mailto:hello@patternity.org">hello@patternity.org</a></p>
+      <p>Design based on <a href="https://engiscrolls.dev/" target="_blank" rel="noopener noreferrer">EngiScrolls</a> by <a href="https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1" target="_blank" rel="noopener noreferrer">VittoriaRaww</a> · <a href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js?v={{version_js}}"></script>
+</body>
+</html>

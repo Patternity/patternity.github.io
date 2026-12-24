@@ -2,10 +2,9 @@
 
 Official website of the **Patternity** organization.
 
-Patternity focuses on research and design of protocol-level systems
-for behavioral consensus and off-chain verification.
-
-The first published protocol by Patternity is **Proof-of-Game (PoG)**.
+The site is built from the public repositories of the organization: the newest
+and the most starred repositories, the team, and every public repository sorted
+by stars.
 
 ---
 
@@ -62,7 +61,7 @@ Current status:
 
 This repository contains:
 - the source code of the Patternity public website
-- static content describing Patternity and PoG
+- the build script that renders it from the GitHub API
 - deployment configuration for GitHub Pages
 
 It does NOT contain:
@@ -75,22 +74,68 @@ It does NOT contain:
 
 ## Development
 
-The website is a static page with no build step:
+`scripts/build.mjs` (Node.js 22, no dependencies) renders `src/index.html` into
+`dist/` from the GitHub API:
 
-- `index.html` — content and structure
-- `assets/site.css` — styles
-- `assets/site.js` — hero engineering grid and MicroMascot visitors
-- `assets/mark.svg` — the Patternity mark; `favicon-32.png` and `apple-touch-icon.png` are rendered from it
-- `assets/og-source.html` — source of the link preview image `assets/og.png`
-- `assets/vendor/micromascot-0.2.0/` — `@patternity/micromascot` 0.2.0 from npm (MIT), copied unmodified
+- **Hero:** the newest repository (by creation date), the most starred one
+  (another repository when the newest is also the most starred) and the team.
+- **Repositories:** every public repository except `.github` and this site,
+  sorted by stars, then by the latest push.
+- **Team:** the public members of the organization plus the logins listed in
+  `team.json`. Members whose membership is private appear only through
+  `team.json`.
 
-Local preview:
+Each repository plate shows the name, a description, Stars | Forks | Watchers
+and, when there is one, a version.
 
-```bash
-python3 -m http.server 8000
+**Description**, in this order:
+
+1. the text between `<!-- site-description -->` and `<!-- /site-description -->`
+   in the README;
+2. otherwise the first prose paragraph of the README, skipping headings,
+   badges, images, quotes, lists, tables, code and HTML;
+3. otherwise the repository description on GitHub.
+
+Markdown is reduced to plain text and shortened to 240 characters (130 in the
+hero) at a sentence or word boundary. To set the text explicitly, add to the
+README:
+
+```markdown
+<!-- site-description -->
+One or two sentences about the repository.
+<!-- /site-description -->
 ```
 
-Then open <http://127.0.0.1:8000/>. GitHub Pages serves the `main` branch as is.
+**Version**, in this order:
+
+1. the tag of the newest published GitHub release whose tag contains a version
+   number, marked as a pre-release when it is one;
+2. otherwise, for a JavaScript or TypeScript repository whose `package.json`
+   names a public npm package, the latest version on npm;
+3. otherwise no version.
+
+Local build and preview (a token raises the API rate limit; without one the
+build may exceed it):
+
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
+python3 -m http.server 8000 --directory dist
+```
+
+`.github/workflows/pages.yml` builds the site on pull requests (as a
+downloadable artifact) and publishes it to GitHub Pages on pushes to `main`,
+every six hours and on manual runs, so new repositories, stars and releases
+appear without a commit.
+
+Other files:
+
+- `assets/site.css`, `assets/site.js` — styles, the hero engineering grid and
+  MicroMascot visitors
+- `assets/mark.svg` — the Patternity mark; `favicon-32.png` and
+  `apple-touch-icon.png` are rendered from it
+- `assets/og-source.html` — source of the link preview image `assets/og.png`
+- `assets/vendor/micromascot-0.2.0/` — `@patternity/micromascot` 0.2.0 from npm
+  (MIT), copied unmodified
 
 The visual design is based on [EngiScrolls](https://engiscrolls.dev/) by
 [VittoriaRaww](https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1),
