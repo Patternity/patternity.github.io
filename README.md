@@ -2,9 +2,10 @@
 
 Official website of the **Patternity** organization.
 
-The site is built from the public repositories of the organization: the newest
-and the most starred repositories, the team, and every public repository sorted
-by stars.
+The site presents the idea behind Patternity, its three directions of work, the
+open research questions and the projects that can be tried. The rest is built
+from the public repositories of the organization: the newest and the most
+starred repositories, the team, and every public repository sorted by stars.
 
 ---
 
@@ -74,9 +75,12 @@ It does NOT contain:
 
 ## Development
 
-`scripts/build.mjs` (Node.js 22, no dependencies) renders `src/index.html` into
-`dist/` from the GitHub API:
+`scripts/build.mjs` (Node.js 22, no dependencies) renders `src/` into `dist/` from the GitHub API:
 
+- **Idea, Directions, Questions, Try it, contact:** written by hand in
+  `src/index.html`. Project states and research findings there do not update
+  automatically: when a project changes its status or publishes a result, edit
+  the text to match its repository.
 - **Hero:** the newest repository (by creation date), the most starred one
   (another repository when the newest is also the most starred) and the team.
 - **Repositories:** every public repository except `.github` and this site,
@@ -85,34 +89,18 @@ It does NOT contain:
   `team.json`. Members whose membership is private appear only through
   `team.json`.
 
-Each repository plate shows the name, a description, Stars | Forks | Watchers
-and, when there is one, a version.
+**README markup.** Project READMEs describe themselves to the site with
+`<!-- site-... -->` comments. The rule, with every field and a template, is
+`PROJECT_PAGES.md` in the
+[meta repository](https://github.com/Patternity/meta). From it the build makes:
 
-**Description**, in this order:
+- a **mini card** (hero) and a **large card** (repository list);
+- a **project page**: the repository's own GitHub Pages site when it has one
+  that opens as HTML, otherwise a page rendered from `src/project.html` at
+  `https://patternity.dev/<site-landing>/`.
 
-1. the text of a `<!-- site-description: ... -->` comment in the README, which
-   GitHub does not show, or the text between `<!-- site-description -->` and
-   `<!-- /site-description -->`, which GitHub shows;
-2. otherwise the first prose paragraph of the README, skipping headings,
-   badges, images, quotes, lists, tables, code and HTML;
-3. otherwise the repository description on GitHub.
-
-Markdown is reduced to plain text and shortened to 240 characters (130 in the
-hero) at a sentence or word boundary. To set the text explicitly, add to the
-README either of:
-
-```markdown
-<!-- site-description: One or two sentences, hidden on GitHub. -->
-
-<!-- site-description -->
-One or two sentences, also shown on GitHub.
-<!-- /site-description -->
-```
-
-The hidden form suits a README written in another language than the site.
-
-**Name:** the repository name, or the text of a `<!-- site-name: ... -->`
-comment in the README when the public name of the project differs from it.
+Section Markdown is rendered and sanitized by the GitHub Markdown API.
+Mistakes in the markup are printed as build warnings and do not stop the build.
 
 **Version**, in this order:
 
@@ -128,6 +116,14 @@ build may exceed it):
 ```bash
 GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
 python3 -m http.server 8000 --directory dist
+```
+
+Preview the markup of a README before publishing it, and run the tests of the
+reader (`scripts/readme.mjs`):
+
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs --readme ndk=../ndk/README.md
+node --test test/readme.test.mjs
 ```
 
 `.github/workflows/pages.yml` builds the site on pull requests (as a
