@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- Source of assets/og.png (1200×630). Render it with headless Chrome after changing the brand. -->
+<html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="site.css">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .night { position: relative; height: 630px; padding: 76px 84px; box-sizing: border-box; }
+  .night::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(165,173,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(165,173,255,.07) 1px, transparent 1px), linear-gradient(rgba(165,173,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(165,173,255,.13) 1px, transparent 1px); background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px; mask-image: radial-gradient(ellipse at 70% 45%, #000 14%, #000b 45%, transparent 90%); }
+  .brand { position: relative; z-index: 1; font-size: 2.4rem; gap: 1rem; }
+  .brand img { width: 64px; height: 64px; }
+  h1 { position: relative; z-index: 1; max-width: 16ch; margin: 70px 0 28px; color: var(--on-night); font-size: 4.6rem; }
+  .eyebrow { position: relative; z-index: 1; font-size: 1.5rem; }
+</style></head>
+<body><div class="night"><span class="brand"><img src="mark.svg" alt="">Patternity</span>
+<h1>Protocol-level systems for signals in interactive media.</h1>
+<p class="eyebrow">GhostSignal · Proof-of-Game · NDK</p></div></body></html>

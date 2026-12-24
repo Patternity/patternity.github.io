@@ -75,21 +75,26 @@ It does NOT contain:
 
 ## Development
 
-This website is implemented as a static React application
-and deployed automatically via GitHub Actions.
+The website is a static page with no build step:
 
-Typical local workflow:
+- `index.html` — content and structure
+- `assets/site.css` — styles
+- `assets/site.js` — hero engineering grid and MicroMascot visitors
+- `assets/mark.svg` — the Patternity mark; `favicon-32.png` and `apple-touch-icon.png` are rendered from it
+- `assets/og-source.html` — source of the link preview image `assets/og.png`
+- `assets/vendor/micromascot-0.2.0/` — `@patternity/micromascot` 0.2.0 from npm (MIT), copied unmodified
+
+Local preview:
 
 ```bash
-npm install
-npm run dev
-````
-
-Production build:
-
-```bash
-npm run build
+python3 -m http.server 8000
 ```
+
+Then open <http://127.0.0.1:8000/>. GitHub Pages serves the `main` branch as is.
+
+The visual design is based on [EngiScrolls](https://engiscrolls.dev/) by
+[Ramona Bianchi](https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1),
+with a palette taken from the Patternity mark.
 
 ---
 

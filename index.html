@@ -1,272 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patternity</title>
-  <meta
-    name="description"
-    content="Patternity is a research organization building protocol-level systems for signals in interactive media. GhostSignal embeds structured data directly into video/audio streams. Proof-of-Game (PoG) is a behavioral consensus protocol. NDK derives deterministic keys from named contexts via SLIP-0021."
-  />
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: #0e0e11;
-      color: #e6e6eb;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 820px;
-      padding: 64px 24px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 2.6rem;
-      margin: 0 0 0.25rem;
-      letter-spacing: 0.2px;
-    }
-
-    .tagline {
-      margin: 0 0 1.25rem;
-      color: #b7b7c2;
-      font-size: 1.05rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-top: 3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    p {
-      margin: 0.5rem 0 1rem;
-    }
-
-    ul {
-      padding-left: 1.2rem;
-      margin: 0.5rem 0 1rem;
-    }
-
-    a {
-      color: #9aa4ff;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 1.25rem;
-    }
-
-    .card {
-      border: 1px solid #2a2a33;
-      background: #141418;
-      padding: 16px;
-    }
-
-    .card h3 {
-      margin: 0 0 0.35rem;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      margin: 0.35rem 0 0.75rem;
-      color: #c9c9d2;
-    }
-
-    .status {
-      margin-top: 1rem;
-      padding: 1rem;
-      border: 1px solid #2a2a33;
-      background: #141418;
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border: 1px solid #2a2a33;
-      background: #101015;
-      color: #c9c9d2;
-      border-radius: 999px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 0.75rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 12px;
-      border: 1px solid #2a2a33;
-      background: #101015;
-      border-radius: 8px;
-      color: #e6e6eb;
-      text-decoration: none;
-    }
-
-    .btn:hover {
-      text-decoration: none;
-      border-color: #3b3b47;
-      background: #12121a;
-    }
-
-    footer {
-      margin-top: 4rem;
-      font-size: 0.9rem;
-      color: #9a9aa3;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .muted {
-      color: #b7b7c2;
-    }
-  </style>
+  <meta name="description" content="Patternity is a research organization building protocol-level systems for signals in interactive media. GhostSignal embeds structured data directly into video/audio streams. Proof-of-Game (PoG) is a behavioral consensus protocol. NDK derives deterministic keys from named contexts via SLIP-0021.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Patternity">
+  <meta property="og:description" content="Protocol-level systems for signals in interactive media.">
+  <meta property="og:url" content="https://patternity.github.io/">
+  <meta property="og:image" content="https://patternity.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#120f33">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Patternity</h1>
-    <p class="tagline">Protocol-level systems for signals in interactive media.</p>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <p>
-      Patternity is a research organization focused on building protocol-level primitives
-      for extracting, transporting, and verifying signals produced by interactive systems and media.
-    </p>
+  <div class="night">
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="28" height="28">Patternity</a>
+        <nav aria-label="Sections">
+          <a href="#protocols">Protocols</a>
+          <a href="#principles">Principles</a>
+          <a href="#resources">Resources</a>
+        </nav>
+        <a class="button light nav-cta" href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
 
-    <div class="grid">
-      <section class="card">
-        <h3>GhostSignal <span class="pill">New</span></h3>
-        <p>
-          A protocol for embedding and extracting structured data directly from media streams
-          such as video (and later audio).
-        </p>
-        <p class="muted">
-          Use cases: referral and advertising links carried by the content, coupons/claims bound to an intact media artifact,
-          privacy-first attribution, and platform-independent conversion triggers.
-        </p>
-        <div class="status">
-          <p><strong>Status:</strong> GhostSignal v0 — Draft</p>
-          <p><strong>Demo:</strong> Transport-layer prototype available (browser-based)</p>
+    <main id="main" tabindex="-1">
+      <section class="hero shell engineering-grid" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow">Patternity · Protocol research</p>
+          <h1 id="hero-title" data-microbot-site="hero-heading">Protocol-level systems for signals in interactive media.</h1>
+          <p class="lead">Patternity is a research organization focused on building protocol-level primitives for extracting, transporting, and verifying signals produced by interactive systems and media.</p>
           <div class="actions">
-            <a class="btn" href="https://github.com/Patternity/ghost-signal" target="_blank" rel="noopener noreferrer">
-              GhostSignal Specification
-            </a>
-            <a class="btn" href="https://github.com/Patternity/ghost-signal-demo" target="_blank" rel="noopener noreferrer">
-              GhostSignal Demo Repo
-            </a>
-            <a class="btn" href="https://patternity.github.io/ghost-signal-demo/" target="_blank" rel="noopener noreferrer">
-              Open Live Demo
-            </a>
-          </div>
-          <p><strong>Draft pre-release:</strong>
-            <a href="https://github.com/Patternity/ghost-signal/releases/tag/v0-draft"
-               target="_blank" rel="noopener noreferrer">
-              GhostSignal Protocol v0
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Proof-of-Game (PoG)</h3>
-        <p>
-          Proof-of-Game (PoG) is a consensus protocol for proving the
-          <strong>uniqueness of behavioral processes</strong>.
-        </p>
-        <p class="muted">PoG does not attempt to prove identity, resistance to automation, skill, or outcomes.</p>
-        <div class="status">
-          <p><strong>Status:</strong> PoG v1.0 — Draft (consensus-complete)</p>
-          <p><strong>Implementation:</strong> Uniqueness Engine (UE) not yet published</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Patternity/proof-of-game" target="_blank" rel="noopener noreferrer">
-              PoG Specification
-            </a>
-            <a class="btn" href="https://github.com/Patternity/proof-of-game/releases/tag/v1.0-draft" target="_blank" rel="noopener noreferrer">
-              PoG v1.0 Draft Release
-            </a>
+            <a class="button light" href="#protocols">Explore the protocols <span aria-hidden="true">→</span></a>
+            <a class="button outline-light" data-microbot-site="hero-edge" href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub organization <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+
+        <figure class="stack" aria-label="Published specifications">
+          <div class="frame">
+          <span class="corner top-left" aria-hidden="true"></span>
+          <span class="corner top-right" aria-hidden="true"></span>
+          <span class="corner bottom-left" aria-hidden="true"></span>
+          <span class="corner bottom-right" aria-hidden="true"></span>
+          <div class="stack-cards">
+            <a class="glass layer" href="#ghostsignal">
+              <span class="label">Specification · v0 Draft</span>
+              <strong>GhostSignal</strong>
+              <span>Structured data embedded in media streams</span>
+            </a>
+            <a class="glass layer" href="#pog">
+              <span class="label">Specification · v1.0 Draft</span>
+              <strong>Proof-of-Game</strong>
+              <span>Uniqueness of behavioral processes</span>
+            </a>
+            <a class="glass layer" href="#ndk">
+              <span class="label">Specification · NDK-1 Draft</span>
+              <strong>NDK</strong>
+              <span>Deterministic keys from named descriptors</span>
+            </a>
+          </div>
+          <div class="microbot-rail" data-microbot-site="stack-rail" aria-hidden="true"></div>
+          </div>
+          <figcaption class="caption"><span>github.com/Patternity</span><span>3 draft specifications</span></figcaption>
+        </figure>
       </section>
-      <section class="card">
-        <h3>NDK — Named Deterministic Keys <span class="pill">New</span></h3>
-        <p>
-          A convention for deriving a deterministic 32-byte seed from a master secret and a
-          small, human-readable JSON descriptor, using SLIP-0021 without modification.
-        </p>
-        <p class="muted">
-          Use cases: donation wallets, release-signing identities, SSH keys, and symmetric
-          application secrets — each recoverable from one master secret plus a public descriptor.
-        </p>
-        <div class="status">
-          <p><strong>Status:</strong> NDK-1 — Draft</p>
-          <p><strong>Implementation:</strong> TypeScript reference implementation in progress</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Patternity/ndk" target="_blank" rel="noopener noreferrer">
-              NDK Specification
-            </a>
-            <a class="btn" href="https://github.com/Patternity/ndk/blob/master/SPEC.md" target="_blank" rel="noopener noreferrer">
-              NDK-1 Core Spec
-            </a>
-            <a class="btn" href="https://github.com/Patternity/ndk/blob/master/SPEC-PROFILES.md" target="_blank" rel="noopener noreferrer">
-              NDK Profiles
-            </a>
+
+      <section class="protocols" id="protocols" aria-labelledby="protocols-title">
+        <div class="shell">
+          <p class="eyebrow">Protocols</p>
+          <h2 id="protocols-title">Specifications in progress</h2>
+          <div class="protocol-grid">
+            <article class="glass protocol" id="ghostsignal" aria-labelledby="ghostsignal-title">
+              <p class="label">Specification <span class="pill">New</span></p>
+              <h3 id="ghostsignal-title">GhostSignal</h3>
+              <p>A protocol for embedding and extracting structured data directly from media streams such as video (and later audio).</p>
+              <p class="note">Use cases: referral and advertising links carried by the content, coupons/claims bound to an intact media artifact, privacy-first attribution, and platform-independent conversion triggers.</p>
+              <dl class="status">
+                <div><dt>Status</dt><dd>GhostSignal v0 — Draft</dd></div>
+                <div><dt>Demo</dt><dd>Transport-layer prototype available (browser-based)</dd></div>
+                <div><dt>Draft pre-release</dt><dd><a href="https://github.com/Patternity/ghost-signal/releases/tag/v0-draft" target="_blank" rel="noopener noreferrer">GhostSignal Protocol v0</a></dd></div>
+              </dl>
+              <div class="actions">
+                <a class="button light" href="https://patternity.github.io/ghost-signal-demo/" target="_blank" rel="noopener noreferrer">Open Live Demo <span aria-hidden="true">↗</span></a>
+                <a class="button outline-light" href="https://github.com/Patternity/ghost-signal" target="_blank" rel="noopener noreferrer">Specification</a>
+                <a class="button outline-light" href="https://github.com/Patternity/ghost-signal-demo" target="_blank" rel="noopener noreferrer">Demo Repo</a>
+              </div>
+            </article>
+
+            <article class="glass protocol" id="pog" aria-labelledby="pog-title">
+              <p class="label">Specification</p>
+              <h3 id="pog-title">Proof-of-Game (PoG)</h3>
+              <p>Proof-of-Game (PoG) is a consensus protocol for proving the <strong>uniqueness of behavioral processes</strong>.</p>
+              <p class="note">PoG does not attempt to prove identity, resistance to automation, skill, or outcomes.</p>
+              <dl class="status">
+                <div><dt>Status</dt><dd>PoG v1.0 — Draft (consensus-complete)</dd></div>
+                <div><dt>Implementation</dt><dd>Uniqueness Engine (UE) not yet published</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="button light" href="https://github.com/Patternity/proof-of-game" target="_blank" rel="noopener noreferrer">PoG Specification <span aria-hidden="true">↗</span></a>
+                <a class="button outline-light" href="https://github.com/Patternity/proof-of-game/releases/tag/v1.0-draft" target="_blank" rel="noopener noreferrer">v1.0 Draft Release</a>
+              </div>
+            </article>
+
+            <article class="glass protocol" id="ndk" aria-labelledby="ndk-title">
+              <p class="label">Specification <span class="pill">New</span></p>
+              <h3 id="ndk-title">NDK — Named Deterministic Keys</h3>
+              <p>A convention for deriving a deterministic 32-byte seed from a master secret and a small, human-readable JSON descriptor, using SLIP-0021 without modification.</p>
+              <p class="note">Use cases: donation wallets, release-signing identities, SSH keys, and symmetric application secrets — each recoverable from one master secret plus a public descriptor.</p>
+              <dl class="status">
+                <div><dt>Status</dt><dd>NDK-1 — Draft</dd></div>
+                <div><dt>Implementation</dt><dd>TypeScript reference implementation in progress</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="button light" href="https://github.com/Patternity/ndk" target="_blank" rel="noopener noreferrer">NDK Specification <span aria-hidden="true">↗</span></a>
+                <a class="button outline-light" href="https://github.com/Patternity/ndk/blob/master/SPEC.md" target="_blank" rel="noopener noreferrer">NDK-1 Core Spec</a>
+                <a class="button outline-light" href="https://github.com/Patternity/ndk/blob/master/SPEC-PROFILES.md" target="_blank" rel="noopener noreferrer">NDK Profiles</a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-    </div>
+    </main>
+  </div>
 
-    <h2>Resources</h2>
-    <ul>
-      <li>
-        <a href="https://github.com/Patternity/ghost-signal" target="_blank" rel="noopener noreferrer">
-          GhostSignal Specification (GitHub)
-        </a>
-      </li>
-      <li>
-        <a href="https://patternity.github.io/ghost-signal-demo/" target="_blank" rel="noopener noreferrer">
-          GhostSignal Live Demo (GitHub Pages)
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/Patternity/proof-of-game" target="_blank" rel="noopener noreferrer">
-          Proof-of-Game Specification (GitHub)
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/Patternity/proof-of-game/releases/tag/v1.0-draft" target="_blank" rel="noopener noreferrer">
-          PoG v1.0 Draft Release
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/Patternity/ndk" target="_blank" rel="noopener noreferrer">
-          NDK — Named Deterministic Keys Specification (GitHub)
-        </a>
-      </li>
+  <section class="shell principles" id="principles" aria-labelledby="principles-title">
+    <p class="eyebrow">Principles</p>
+    <h2 id="principles-title">Processes, not identities</h2>
+    <p class="lead">The mission of Patternity is to design and formalize deterministic, reproducible protocols that evaluate processes rather than identities, outcomes, or intent.</p>
+    <ul class="principle-grid">
+      <li class="card"><span class="chip violet">01</span><strong>Determinism over heuristics</strong></li>
+      <li class="card"><span class="chip blue">02</span><strong>Explicit trust boundaries</strong></li>
+      <li class="card"><span class="chip teal">03</span><strong>Off-chain computation, on-chain verification</strong></li>
+      <li class="card"><span class="chip violet">04</span><strong>Minimal and well-defined sensor surfaces</strong></li>
+      <li class="card"><span class="chip blue">05</span><strong>Immutability of published protocol semantics</strong></li>
     </ul>
+  </section>
 
-    <footer>
-      <span>© Patternity</span>
-      <span class="muted">Contact: <a href="mailto:hello@patternity.org">hello@patternity.org</a></span>
-    </footer>
-  </main>
+  <section class="shell resources" id="resources" aria-labelledby="resources-title">
+    <p class="eyebrow">Resources</p>
+    <h2 id="resources-title">Specifications and demos</h2>
+    <ul class="resource-list">
+      <li><a href="https://github.com/Patternity/ghost-signal" target="_blank" rel="noopener noreferrer"><span>GhostSignal Specification</span><span class="where">GitHub ↗</span></a></li>
+      <li><a href="https://patternity.github.io/ghost-signal-demo/" target="_blank" rel="noopener noreferrer"><span>GhostSignal Live Demo</span><span class="where">GitHub Pages ↗</span></a></li>
+      <li><a href="https://github.com/Patternity/proof-of-game" target="_blank" rel="noopener noreferrer"><span>Proof-of-Game Specification</span><span class="where">GitHub ↗</span></a></li>
+      <li><a href="https://github.com/Patternity/proof-of-game/releases/tag/v1.0-draft" target="_blank" rel="noopener noreferrer"><span>PoG v1.0 Draft Release</span><span class="where">GitHub ↗</span></a></li>
+      <li><a href="https://github.com/Patternity/ndk" target="_blank" rel="noopener noreferrer"><span>NDK — Named Deterministic Keys Specification</span><span class="where">GitHub ↗</span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="shell footer">
+      <p>© Patternity · Contact: <a href="mailto:hello@patternity.org">hello@patternity.org</a></p>
+      <p>Design based on <a href="https://engiscrolls.dev/" target="_blank" rel="noopener noreferrer">EngiScrolls</a> by <a href="https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1" target="_blank" rel="noopener noreferrer">Ramona Bianchi</a> · <a href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
 </body>
 </html>
