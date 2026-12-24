@@ -41,7 +41,8 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 const safeUrl = url => /^https:\/\//.test(url ?? '') ? url : '';
 
 // The card description, chosen the same way for every repository:
-// 1. the text between <!-- site-description --> and <!-- /site-description --> in the README;
+// 1. the text of a <!-- site-description: ... --> comment in the README (invisible on GitHub), or the text
+//    between <!-- site-description --> and <!-- /site-description --> (shown on GitHub);
 // 2. otherwise the first prose paragraph of the README, skipping headings, badges, images, quotes,
 //    lists, tables, code and HTML;
 // 3. otherwise the repository description on GitHub.
@@ -75,6 +76,8 @@ function shorten(text, limit = SUMMARY_LIMIT) {
 
 export function readmeSummary(markdown) {
   if (!markdown) return '';
+  const hidden = /<!--\s*site-description:\s*([\s\S]*?)-->/i.exec(markdown);
+  if (hidden) return shorten(plainText(hidden[1]));
   const marked = /<!--\s*site-description\s*-->([\s\S]*?)<!--\s*\/site-description\s*-->/i.exec(markdown);
   if (marked) return shorten(plainText(marked[1]));
   const body = markdown.replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
