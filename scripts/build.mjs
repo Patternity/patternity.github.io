@@ -92,6 +92,13 @@ export function readmeSummary(markdown) {
   return '';
 }
 
+// The displayed name: the text of a <!-- site-name: ... --> comment in the README, for a project whose public
+// name differs from its repository name; otherwise the repository name.
+export function readmeName(markdown) {
+  const found = /<!--\s*site-name:\s*([\s\S]*?)-->/i.exec(markdown ?? '');
+  return found ? plainText(found[1]) : '';
+}
+
 // The version line, also the same for every repository:
 // 1. the tag of the newest published GitHub release whose tag contains a version number, marked when it is a
 //    pre-release;
@@ -133,7 +140,7 @@ function versionLine(repository) {
 function heroRepository(repository, label) {
   return `            <a class="glass layer" href="${escape(repository.html_url)}" ${external}>
               <span class="label">${escape(label)}</span>
-              <strong>${escape(repository.name)}</strong>
+              <strong>${escape(repository.title)}</strong>
               <span class="summary">${escape(shorten(repository.summary, HERO_LIMIT))}</span>
               ${stats(repository)}
               ${versionLine(repository)}
@@ -155,7 +162,7 @@ ${people}
 
 function repositoryCard(repository) {
   return `            <a class="glass protocol repository" href="${escape(repository.html_url)}" ${external}>
-              <h3>${escape(repository.name)}</h3>
+              <h3>${escape(repository.title)}</h3>
               <p class="summary">${escape(repository.summary)}</p>
               ${stats(repository)}
               ${versionLine(repository)}
@@ -172,7 +179,7 @@ const repositories = await Promise.all(listed.map(async repository => {
     api(`/repos/${ORG}/${repository.name}/readme`, { raw: true, optional: true }),
   ]);
   const summary = readmeSummary(readme) || shorten(plainText(details.description ?? '')) || 'No description yet.';
-  return { ...details, summary, version: await version(details) };
+  return { ...details, title: readmeName(readme) || details.name, summary, version: await version(details) };
 }));
 
 const configured = JSON.parse(await readFile(path.join(root, 'team.json'), 'utf8')).members ?? [];
