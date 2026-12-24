@@ -93,7 +93,7 @@ python3 -m http.server 8000
 Then open <http://127.0.0.1:8000/>. GitHub Pages serves the `main` branch as is.
 
 The visual design is based on [EngiScrolls](https://engiscrolls.dev/) by
-[Ramona Bianchi](https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1),
+[VittoriaRaww](https://www.figma.com/design/Y4uVnfgMULnkREWBObMOO0/EngiScrolls?node-id=0-1),
 with a palette taken from the Patternity mark.
 
 ---
