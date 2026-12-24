@@ -111,6 +111,9 @@ One or two sentences, also shown on GitHub.
 
 The hidden form suits a README written in another language than the site.
 
+**Name:** the repository name, or the text of a `<!-- site-name: ... -->`
+comment in the README when the public name of the project differs from it.
+
 **Version**, in this order:
 
 1. the tag of the newest published GitHub release whose tag contains a version
