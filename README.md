@@ -130,7 +130,10 @@ python3 -m http.server 8000 --directory dist
 `.github/workflows/pages.yml` builds the site on pull requests (as a
 downloadable artifact) and publishes it to GitHub Pages on pushes to `main`,
 every six hours and on manual runs, so new repositories, stars and releases
-appear without a commit.
+appear without a commit. A failed build publishes nothing, so the last good
+version stays online. Scheduled and manual runs also re-enable the workflow,
+because GitHub turns off schedules in public repositories after 60 days
+without activity.
 
 Other files:
 
