@@ -1,28 +1,37 @@
 // Builds the site into dist/ from the public repositories and the team of the Patternity organization.
-// Usage: GITHUB_TOKEN=... node scripts/build.mjs   (the token only raises the API rate limit)
+// Usage: GITHUB_TOKEN=... node scripts/build.mjs [--readme REPOSITORY=PATH ...]
+// The token only raises the API rate limit. --readme previews a local README instead of the published one.
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TAGLINE_LIMIT, TRACKS, adaptHtml, landingConflict, parseReadme, plainText, resolveUrl, shorten } from './readme.mjs';
 
 const ORG = 'Patternity';
+const SITE = 'https://patternity.dev/';
 // The organization profile repository and this website are not listed.
 const EXCLUDED = new Set(['.github', 'patternity.github.io']);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
+const localReadmes = new Map();
+for (let i = 2; i < process.argv.length; i += 2) {
+  const [, name, file] = /^([^=]+)=(.+)$/.exec(process.argv[i + 1] ?? '') ?? [];
+  if (process.argv[i] !== '--readme' || !file) throw new Error('Usage: node scripts/build.mjs [--readme REPOSITORY=PATH ...]');
+  localReadmes.set(name, await readFile(file, 'utf8'));
+}
+
+const headers = accept => ({
+  accept, 'x-github-api-version': '2022-11-28', 'user-agent': 'patternity-site-build',
+  ...(token ? { authorization: `Bearer ${token}` } : {}),
+});
+
 async function api(route, { raw = false, optional = false } = {}) {
   const results = [];
   let url = `https://api.github.com${route}`;
   while (url) {
-    const response = await fetch(url, {
-      headers: {
-        accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
-        'x-github-api-version': '2022-11-28', 'user-agent': 'patternity-site-build',
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-    });
+    const response = await fetch(url, { headers: headers(raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json') });
     if (optional && response.status === 404) return undefined;
     if (!response.ok) throw new Error(`GitHub API ${response.status} for ${route}: ${await response.text()}`);
     if (raw) return response.text();
@@ -34,70 +43,24 @@ async function api(route, { raw = false, optional = false } = {}) {
   return results;
 }
 
+// Markdown to sanitized HTML, rendered by GitHub. The gfm mode is for comments: it breaks every line.
+async function renderMarkdown(text, repository) {
+  const response = await fetch('https://api.github.com/markdown', {
+    method: 'POST', headers: { ...headers('application/vnd.github+json'), 'content-type': 'application/json' },
+    body: JSON.stringify({ text, mode: 'markdown' }),
+  });
+  if (!response.ok) throw new Error(`GitHub API ${response.status} for /markdown: ${await response.text()}`);
+  return adaptHtml(await response.text(), location(repository));
+}
+
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const date = iso => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const external = 'target="_blank" rel="noopener noreferrer"';
 const safeUrl = url => /^https:\/\//.test(url ?? '') ? url : '';
-
-// The card description, chosen the same way for every repository:
-// 1. the text of a <!-- site-description: ... --> comment in the README (invisible on GitHub), or the text
-//    between <!-- site-description --> and <!-- /site-description --> (shown on GitHub);
-// 2. otherwise the first prose paragraph of the README, skipping headings, badges, images, quotes,
-//    lists, tables, code and HTML;
-// 3. otherwise the repository description on GitHub.
-// Markdown is reduced to plain text and shortened to SUMMARY_LIMIT characters at a sentence or word boundary
-// (HERO_LIMIT in the hero plates).
-const SUMMARY_LIMIT = 240;
-const HERO_LIMIT = 130;
-
-function plainText(markdown) {
-  return markdown
-    .replace(/\s+/g, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\[[^\]]*\]/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/`([^`]*)`/g, '$1')
-    .replace(/(\*\*|__)(.*?)\1/g, '$2')
-    .replace(/(^|[^\w*])[*_]([^*_]+)[*_](?=[^\w*]|$)/g, '$1$2')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function shorten(text, limit = SUMMARY_LIMIT) {
-  if (text.length <= limit) return text;
-  const cut = text.slice(0, limit);
-  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
-  if (sentence >= limit * .5) return cut.slice(0, sentence + 1);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '…';
-}
-
-export function readmeSummary(markdown) {
-  if (!markdown) return '';
-  const hidden = /<!--\s*site-description:\s*([\s\S]*?)-->/i.exec(markdown);
-  if (hidden) return shorten(plainText(hidden[1]));
-  const marked = /<!--\s*site-description\s*-->([\s\S]*?)<!--\s*\/site-description\s*-->/i.exec(markdown);
-  if (marked) return shorten(plainText(marked[1]));
-  const body = markdown.replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
-  for (const block of body.split(/\n\s*\n/)) {
-    const text = block.trim();
-    const lines = text.split('\n');
-    if (!text || /^(#|>|\||[-*+]\s|\d+[.)]\s|<|!\[|\[!\[|-{3,}|={3,}|\*{3,}|_{3,})/.test(text) ||
-      (lines.length > 1 && /^(=+|-+)\s*$/.test(lines[1]))) continue;
-    const plain = plainText(text);
-    if (plain.length >= 30) return shorten(plain);
-  }
-  return '';
-}
-
-// The displayed name: the text of a <!-- site-name: ... --> comment in the README, for a project whose public
-// name differs from its repository name; otherwise the repository name.
-export function readmeName(markdown) {
-  const found = /<!--\s*site-name:\s*([\s\S]*?)-->/i.exec(markdown ?? '');
-  return found ? plainText(found[1]) : '';
-}
+const location = repository => ({ org: ORG, name: repository.name, branch: repository.default_branch });
+// A mistake in one README must not stop the whole site: it is reported, and only that marker is left out.
+const warn = (repository, problem) => console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'Warning: '}${repository.name} README: ${problem}`);
 
 // The version line, also the same for every repository:
 // 1. the tag of the newest published GitHub release whose tag contains a version number, marked when it is a
@@ -137,11 +100,30 @@ function versionLine(repository) {
   return found ? `<span class="version">Version ${escape(found.label)} <span>${escape(found.note)}</span></span>` : '';
 }
 
-function heroRepository(repository, label) {
-  return `            <a class="glass layer" href="${escape(repository.html_url)}" ${external}>
+const statusLine = repository => repository.project.status ? `<span class="status-mark">${escape(repository.project.status)}</span>` : '';
+const landingPath = repository => repository.project.landing ? `${repository.project.landing}/` : '';
+// The project's page: its own GitHub Pages site, else the landing page built here, else the repository.
+const hasPage = repository => Boolean(repository.pagesUrl || repository.project.landing);
+const mainLink = repository => !repository.pagesUrl && landingPath(repository)
+  ? `href="${landingPath(repository)}"` : `href="${escape(repository.pagesUrl || repository.html_url)}" ${external}`;
+
+// The address of the repository's own GitHub Pages site, after a redirect to a custom domain. Pages can also
+// serve only data, so the address counts as a project page only when it opens as HTML.
+async function pagesSite(repository) {
+  if (!repository.has_pages) return '';
+  try {
+    const response = await fetch(`${SITE}${repository.name}/`, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
+    return response.ok && /^text\/html\b/.test(response.headers.get('content-type') ?? '') ? safeUrl(response.url) : '';
+  } catch { return ''; }
+}
+
+// Mini card: name, tagline, status, numbers.
+function miniCard(repository, label) {
+  return `            <a class="glass layer" ${mainLink(repository)}>
               <span class="label">${escape(label)}</span>
               <strong>${escape(repository.title)}</strong>
-              <span class="summary">${escape(shorten(repository.summary, HERO_LIMIT))}</span>
+              <span class="summary">${escape(repository.tagline)}</span>
+              ${statusLine(repository)}
               ${stats(repository)}
               ${versionLine(repository)}
             </a>`;
@@ -160,27 +142,84 @@ ${people}
         </section>`;
 }
 
-function repositoryCard(repository) {
-  return `            <a class="glass protocol repository" href="${escape(repository.html_url)}" ${external}>
-              <h3>${escape(repository.title)}</h3>
-              <p class="summary">${escape(repository.summary)}</p>
-              ${stats(repository)}
-              ${versionLine(repository)}
-            </a>`;
+function linkList(repository) {
+  return repository.project.links.map(link => ({ label: link.label, url: resolveUrl(link.url, location(repository)) }));
 }
 
-const listed = (await api(`/orgs/${ORG}/repos?type=public&per_page=100`))
-  .filter(repository => !repository.private && !repository.fork && !EXCLUDED.has(repository.name));
+// Large card: name, status, description, links, numbers, version. The name link covers the whole card.
+function largeCard(repository) {
+  const links = linkList(repository);
+  if (hasPage(repository)) links.push({ label: 'GitHub', url: repository.html_url });
+  return `            <article class="glass protocol repository">
+              <h3><a class="cover" ${mainLink(repository)}>${escape(repository.title)}</a></h3>
+              ${statusLine(repository)}
+              <p class="summary">${escape(repository.summary)}</p>
+              ${links.length ? `<p class="card-links">${links.map(link => `<a href="${escape(link.url)}" ${external}>${escape(link.label)}</a>`).join('')}</p>` : ''}
+              ${stats(repository)}
+              ${versionLine(repository)}
+            </article>`;
+}
+
+// Landing page: the hero from the fields, then the README sections marked for the site.
+async function landingValues(repository) {
+  const { project } = repository;
+  const image = project.image && resolveUrl(project.image.url, location(repository), { image: true });
+  const links = linkList(repository);
+  const sections = await Promise.all(project.sections.map(async (section, index) => ({
+    id: `section-${index + 1}`, title: section.title, html: await renderMarkdown(section.markdown, repository),
+  })));
+  return {
+    title: escape(repository.title),
+    description: escape(repository.summary),
+    url: `${SITE}${landingPath(repository)}`,
+    github: escape(repository.html_url),
+    eyebrow: escape(['Patternity', TRACKS[project.track]].filter(Boolean).join(' · ')),
+    hero_class: image ? '' : ' without-image',
+    actions: [...links, { label: 'Repository', url: repository.html_url }]
+      .map((link, index) => `            <a class="button ${index ? 'outline-light' : 'light'}" href="${escape(link.url)}" ${external}>${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n'),
+    facts: `<p class="facts">${statusLine(repository)}${versionLine(repository)}</p>`,
+    image: image ? `        <figure class="project-image"><img src="${escape(image)}" alt="${escape(project.image.alt)}"></figure>` : '',
+    contents: sections.length > 1 ? `          <nav class="contents" aria-label="On this page"><ul>
+${sections.map(section => `            <li><a href="#${section.id}">${escape(section.title)}</a></li>`).join('\n')}
+          </ul></nav>` : '',
+    sections: sections.map(section => `            <section id="${section.id}" aria-labelledby="${section.id}-title">
+              <h2 id="${section.id}-title">${escape(section.title)}</h2>
+              <div class="prose">${section.html}</div>
+            </section>`).join('\n'),
+  };
+}
+
+const everyRepository = (await api(`/orgs/${ORG}/repos?type=public&per_page=100`))
+  .filter(repository => !repository.private);
+const listed = everyRepository.filter(repository => !repository.fork && !EXCLUDED.has(repository.name));
+for (const name of localReadmes.keys()) {
+  if (!listed.some(repository => repository.name === name)) throw new Error(`--readme: no listed repository ${name}`);
+}
 if (!listed.length) throw new Error('No public repositories found');
 // Repository details carry the watcher count; the README carries the description.
 const repositories = await Promise.all(listed.map(async repository => {
-  const [details, readme] = await Promise.all([
+  const [details, published] = await Promise.all([
     api(`/repos/${ORG}/${repository.name}`),
-    api(`/repos/${ORG}/${repository.name}/readme`, { raw: true, optional: true }),
+    localReadmes.has(repository.name) ? undefined : api(`/repos/${ORG}/${repository.name}/readme`, { raw: true, optional: true }),
   ]);
-  const summary = readmeSummary(readme) || shorten(plainText(details.description ?? '')) || 'No description yet.';
-  return { ...details, title: readmeName(readme) || details.name, summary, version: await version(details) };
+  const project = parseReadme(localReadmes.get(repository.name) ?? published);
+  for (const problem of project.problems) warn(repository, problem);
+  const summary = project.description || shorten(plainText(details.description ?? '')) || 'No description yet.';
+  const tagline = project.tagline || shorten(summary, TAGLINE_LIMIT);
+  return { ...details, project, title: project.name || details.name, summary, tagline, version: await version(details), pagesUrl: await pagesSite(details) };
 }));
+
+const addresses = new Map();
+for (const repository of [...repositories].sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+  const { project } = repository;
+  if (!project.landing) continue;
+  const conflict = repository.pagesUrl ? `site-landing is not needed, ${repository.pagesUrl} is the project page`
+    : landingConflict(project.landing, everyRepository, addresses);
+  if (conflict) {
+    warn(repository, `${conflict}, the page is not built`);
+    project.landing = '';
+  } else addresses.set(project.landing, repository.name);
+}
 
 const configured = JSON.parse(await readFile(path.join(root, 'team.json'), 'utf8')).members ?? [];
 const publicMembers = (await api(`/orgs/${ORG}/public_members?per_page=100`)).map(member => member.login);
@@ -193,8 +232,8 @@ const newest = [...repositories].sort(byCreation)[0];
 const starred = ranked.find(repository => repository !== newest) ?? ranked[0];
 
 const heroCards = [
-  heroRepository(newest, `Newest · created ${date(newest.created_at)}`),
-  heroRepository(starred, `Most starred · ★ ${starred.stargazers_count}`),
+  miniCard(newest, `Newest · created ${date(newest.created_at)}`),
+  miniCard(starred, `Most starred · ★ ${starred.stargazers_count}`),
 ].join('\n');
 
 // Content hashes in asset URLs: browsers never pair new pages with cached old files, and messengers
@@ -207,19 +246,27 @@ const values = {
   version_og: await assetVersion('og.png'),
   hero_cards: heroCards,
   team: teamStrip(team),
-  repo_cards: ranked.map(repositoryCard).join('\n'),
+  repo_cards: ranked.map(largeCard).join('\n'),
   repo_count: String(repositories.length),
   generated: escape(date(new Date().toISOString())),
 };
-const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
-const page = template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-  if (!(key in values)) throw new Error(`No value for ${match}`);
-  return values[key];
+const render = (template, data) => template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
+  if (!(key in data)) throw new Error(`No value for ${match}`);
+  return data[key];
 });
+const page = render(await readFile(path.join(root, 'src/index.html'), 'utf8'), values);
+const projectTemplate = await readFile(path.join(root, 'src/project.html'), 'utf8');
+const landings = await Promise.all(ranked.filter(repository => repository.project.landing).map(async repository => ({
+  slug: repository.project.landing, html: render(projectTemplate, { ...values, ...await landingValues(repository) }),
+})));
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 await writeFile(path.join(out, 'index.html'), page);
+for (const landing of landings) {
+  await mkdir(path.join(out, landing.slug));
+  await writeFile(path.join(out, landing.slug, 'index.html'), landing.html);
+}
 await writeFile(path.join(out, '.nojekyll'), '');
-console.log(`dist/index.html: ${repositories.length} repositories, newest ${newest.name}, most starred ${starred.name}, team ${team.map(person => person.login).join(', ')}`);
+console.log(`dist/index.html: ${repositories.length} repositories, landing pages: ${landings.map(landing => `/${landing.slug}/`).join(', ') || 'none'}, own sites: ${repositories.filter(repository => repository.pagesUrl).map(repository => `${repository.name} ${repository.pagesUrl}`).join(', ') || 'none'}, newest ${newest.name}, most starred ${starred.name}, team ${team.map(person => person.login).join(', ')}`);

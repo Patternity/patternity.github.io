@@ -31,6 +31,10 @@
       <div class="shell nav">
         <a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="28" height="28">Patternity</a>
         <nav aria-label="Sections">
+          <a href="#idea">Idea</a>
+          <a href="#directions">Directions</a>
+          <a href="#questions">Questions</a>
+          <a href="#try">Try it</a>
           <a href="#repositories">Repositories</a>
           <a href="#team">Team</a>
         </nav>
@@ -43,9 +47,9 @@
         <div class="hero-text">
           <p class="eyebrow">Patternity · Open research and engineering</p>
           <h1 id="hero-title" data-microbot-site="hero-heading">Open research, protocols and software for AI agents and interactive systems.</h1>
-          <p class="lead">Patternity develops its work in public repositories: certified engineering knowledge for AI agents and tools for running them, engines for interactive interfaces and spaces, research software, and protocol specifications such as GhostSignal, Proof-of-Game and NDK.</p>
+          <p class="lead">Patternity studies how repeated behavior over time becomes a meaningful, verifiable signal. Protocols, experiments and engineering tools are developed in public repositories.</p>
           <div class="actions">
-            <a class="button light" href="#repositories">Explore the repositories <span aria-hidden="true">→</span></a>
+            <a class="button light" href="#directions">Explore the directions <span aria-hidden="true">→</span></a>
             <a class="button outline-light" data-microbot-site="hero-edge" href="https://github.com/Patternity" target="_blank" rel="noopener noreferrer">GitHub organization <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -67,6 +71,204 @@
 {{team}}
       </section>
 
+      <div class="paper">
+        <section class="shell band" id="idea" aria-labelledby="idea-title">
+          <div class="idea-intro">
+            <h2 id="idea-title">The result is one point. The pattern is in how it came about.</h2>
+            <div>
+              <p class="lead">One grocery basket says little. Ten in a row show a habit.</p>
+              <p>Most systems record outcomes: a score, a purchase, a click, an answer. Patternity looks at the process behind them: which events happened, in what order, under which rules, and what repeats. Such a process can be described, compared and put to use without knowing who stands behind it or what they intended.</p>
+              <p>This is the shared thesis of the protocol and applied research. The engineering work grows beside it, as tools that are useful in their own right.</p>
+            </div>
+          </div>
+          <ul class="ideas">
+            <li>
+              <h3>Behavior has a structure</h3>
+              <p>Two sessions of the same game can end with the same score and unfold in entirely different ways. Proof-of-Game compares how they unfold, and leaves out who played and how well.</p>
+              <a href="https://github.com/Patternity/proof-of-game/blob/HEAD/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">Proof-of-Game whitepaper <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <h3>Media can carry its own data</h3>
+              <p>A link or a tracking tag sits next to a video and is lost when the video is copied. GhostSignal writes structured data into the stream itself, so a decoder can read it from the media alone.</p>
+              <a href="https://github.com/Patternity/ghost-signal/blob/HEAD/spec/v0.md" target="_blank" rel="noopener noreferrer">GhostSignal specification <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <h3>Dynamics can act as memory</h3>
+              <p>A recurrent network keeps a trace of what passed through it. In LiquidAion that trace changes the next answers of a language model, even when the text context starts from zero.</p>
+              <a href="https://github.com/Patternity/LiquidAion-Neural-Observatory" target="_blank" rel="noopener noreferrer">LiquidAion Neural Observatory <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <h3>Knowledge for agents needs provenance</h3>
+              <p>An AI agent follows the instructions it is given. EngiScrolls packages engineering knowledge so that an agent can check the revision, the certificate and every file before using it.</p>
+              <a href="https://engiscrolls.dev/" target="_blank" rel="noopener noreferrer">EngiScrolls catalog <span aria-hidden="true">↗</span></a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="shell band" id="directions" aria-labelledby="directions-title">
+          <h2 id="directions-title">Three directions of work</h2>
+          <article class="direction">
+            <div class="direction-text">
+              <h3>Protocol research</h3>
+              <p class="question">How can independent programs read the same signal and get the same result?</p>
+              <p>This direction produces specifications. Each one fixes its rules in writing, so that different implementations given the same input arrive at the same output. A published version keeps its meaning: a change in semantics requires a new version.</p>
+            </div>
+            <ul class="projects">
+              <li>
+                <a href="https://github.com/Patternity/proof-of-game" target="_blank" rel="noopener noreferrer">Proof-of-Game</a>
+                <span class="state">Draft v1</span>
+                <p>Establishes the uniqueness of a behavioral process in a formalized game environment. People, scripts and AI agents are treated alike.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/ghost-signal" target="_blank" rel="noopener noreferrer">GhostSignal</a>
+                <span class="state">Draft v0</span>
+                <p>Embeds structured data in video and audio and extracts it locally, without the platform taking part.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/ndk" target="_blank" rel="noopener noreferrer">NDK</a>
+                <span class="state">Draft</span>
+                <p>Named Deterministic Keys: derives the same 32-byte seed from a master secret and a readable context, using SLIP-0021.</p>
+              </li>
+            </ul>
+          </article>
+          <article class="direction">
+            <div class="direction-text">
+              <h3>Applied research</h3>
+              <p class="question">What can be learned from patterns in real systems?</p>
+              <p>This direction builds working prototypes around real data: the wiring of a fly brain, a music model, a grocery basket. The repositories state what a prototype shows and what it does not.</p>
+            </div>
+            <ul class="projects">
+              <li>
+                <a href="https://github.com/Patternity/LiquidAion-Neural-Observatory" target="_blank" rel="noopener noreferrer">LiquidAion Neural Observatory</a>
+                <span class="state">Experimental</span>
+                <p>Couples a language model to 512 neurons wired as in the fruit fly connectome and shows their activity on the real anatomy.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/FLY-TRANCE" target="_blank" rel="noopener noreferrer">FLY-TRANCE</a>
+                <span class="state">Prototype</span>
+                <p>Applies the same connectome to a music model: its dynamics intervene in the sound while it is being generated.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/food-assistant" target="_blank" rel="noopener noreferrer">Food Assistant</a>
+                <span class="state">Research alpha</span>
+                <p>Studies household food habits from baskets, receipts, recipes and short corrections.</p>
+              </li>
+            </ul>
+          </article>
+          <article class="direction">
+            <div class="direction-text">
+              <h3>Engineering</h3>
+              <p class="question">What do AI agents and interactive spaces need in order to work?</p>
+              <p>This direction makes tools and materials for everyday use: knowledge and infrastructure for AI agents, characters for web pages, light for a room, and a guide for beginners.</p>
+            </div>
+            <ul class="projects">
+              <li>
+                <a href="https://github.com/Patternity/engiscrolls" target="_blank" rel="noopener noreferrer">EngiScrolls</a>
+                <span class="state">Online</span>
+                <p>A catalog of reusable engineering knowledge for AI agents, published in its authors’ own repositories.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/asterism" target="_blank" rel="noopener noreferrer">Asterism</a>
+                <span class="state">Pre-release</span>
+                <p>Manages persistent AI development agents on your own servers from a browser, with no inbound port on the server.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/MicroMascot" target="_blank" rel="noopener noreferrer">Ebiks</a>
+                <span class="state">On npm</span>
+                <p>Small characters that visit web pages without covering the content. One of them walks around the top of this page.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/ScreenGlow" target="_blank" rel="noopener noreferrer">ScreenGlow and SGLP</a>
+                <span class="state">v0.1 and draft</span>
+                <p>Room lighting driven by the screen, sound and game events, with <a href="https://github.com/Patternity/sglp" target="_blank" rel="noopener noreferrer">an open protocol</a> for games.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Patternity/dashabc" target="_blank" rel="noopener noreferrer">DashABC</a>
+                <span class="state">Online</span>
+                <p>A plain-language guide to the Dash ecosystem in English and Russian.</p>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <section class="shell band" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions we are working on</h2>
+        <p class="lead">What has been established so far, and what has not.</p>
+        <div class="inquiries">
+            <article class="inquiry">
+              <h3>Does the wiring of a real brain change what a language model says?</h3>
+              <dl>
+                <div><dt>So far</dt><dd>Yes, measurably. With the FlyWire connectome attached, the model’s internal activations shift by up to about 4% in the published run, and its next-word probabilities change.</dd></div>
+                <div><dt>Still open</dt><dd>Whether biological wiring matters. A random network of the same kind gives an effect of similar size, so no advantage has been shown.</dd></div>
+              </dl>
+              <a href="https://github.com/Patternity/LiquidAion-Neural-Observatory#results" target="_blank" rel="noopener noreferrer">Experiment results <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="inquiry">
+              <h3>Can a process be shown to be unique without asking who produced it?</h3>
+              <dl>
+                <div><dt>So far</dt><dd>The rules are written down: the Proof-of-Game v1 draft defines how behavior is reduced to a canonical form and evaluated.</dd></div>
+                <div><dt>Still open</dt><dd>How it performs in practice. A reference implementation of the Uniqueness Engine has not been published.</dd></div>
+              </dl>
+              <a href="https://github.com/Patternity/proof-of-game/blob/HEAD/specs/v1/pog-v1.md" target="_blank" rel="noopener noreferrer">Specification <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="inquiry">
+              <h3>Can a video deliver data without a link beside it?</h3>
+              <dl>
+                <div><dt>So far</dt><dd>A browser demo writes data into a video, exports it and reads the data back.</dd></div>
+                <div><dt>Still open</dt><dd>Robustness. The demo uses a visible band of pixels; less visible transports and resilience to transcoding are possible next steps.</dd></div>
+              </dl>
+              <a href="https://patternity.dev/ghost-signal-demo/" target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="inquiry">
+              <h3>Can an assistant learn a household’s habits without becoming intrusive?</h3>
+              <dl>
+                <div><dt>So far</dt><dd>The Food Assistant prototype is built to be useful from one basket, with no setup and no pantry to maintain.</dd></div>
+                <div><dt>Still open</dt><dd>What repeated purchases add. Buying often and eating quickly are different patterns, and telling them apart takes time and corrections.</dd></div>
+              </dl>
+              <a href="https://github.com/Patternity/food-assistant/blob/HEAD/RESEARCH.md" target="_blank" rel="noopener noreferrer">Research framing <span aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+      </section>
+
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="shell band">
+          <h2 id="try-title">Things you can try today</h2>
+          <ul class="tries">
+            <li><a href="https://patternity.dev/MicroMascot/demo/" target="_blank" rel="noopener noreferrer">
+              <strong>Play with the Ebiks <span aria-hidden="true">↗</span></strong>
+              <span>Call the characters out and watch how they move and leave.</span>
+              <span class="where">In the browser</span>
+            </a></li>
+            <li><a href="https://patternity.dev/ghost-signal-demo/" target="_blank" rel="noopener noreferrer">
+              <strong>Hide data in a video <span aria-hidden="true">↗</span></strong>
+              <span>Embed data, export the video and read the data back.</span>
+              <span class="where">In the browser</span>
+            </a></li>
+            <li><a href="https://engiscrolls.dev/" target="_blank" rel="noopener noreferrer">
+              <strong>Give an agent a scroll <span aria-hidden="true">↗</span></strong>
+              <span>Pick a package in the catalog and copy it for your AI agent.</span>
+              <span class="where">In the browser</span>
+            </a></li>
+            <li><a href="https://dashabc.page/" target="_blank" rel="noopener noreferrer">
+              <strong>Learn Dash from zero <span aria-hidden="true">↗</span></strong>
+              <span>Read the guide online or download it as a PDF.</span>
+              <span class="where">English and Russian</span>
+            </a></li>
+            <li><a href="https://github.com/Patternity/ScreenGlow/releases/latest" target="_blank" rel="noopener noreferrer">
+              <strong>Light a room from the screen <span aria-hidden="true">↗</span></strong>
+              <span>Try ScreenGlow with emulated lights if you have no hardware.</span>
+              <span class="where">Linux and Windows</span>
+            </a></li>
+            <li><a href="https://github.com/Patternity/LiquidAion-Neural-Observatory/releases/latest" target="_blank" rel="noopener noreferrer">
+              <strong>Watch the connectome <span aria-hidden="true">↗</span></strong>
+              <span>Run LiquidAion with a model, or replay a recorded session without one.</span>
+              <span class="where">Windows, Linux and macOS</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="protocols" id="repositories" aria-labelledby="repositories-title">
         <div class="shell">
           <p class="eyebrow">Repositories</p>
@@ -76,6 +278,14 @@
           </div>
           <p class="generated">Built from the GitHub API on {{generated}}.</p>
         </div>
+      </section>
+
+      <section class="shell band contact" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Found a mistake, or have a question?</h2>
+          <p>Open an issue in the repository it concerns, or write to us. Corrections to specifications and attempts to reproduce the experiments are especially useful.</p>
+        </div>
+        <a class="button light" href="mailto:hello@patternity.org">hello@patternity.org</a>
       </section>
     </main>
   </div>
