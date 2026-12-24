@@ -90,21 +90,26 @@ and, when there is one, a version.
 
 **Description**, in this order:
 
-1. the text between `<!-- site-description -->` and `<!-- /site-description -->`
-   in the README;
+1. the text of a `<!-- site-description: ... -->` comment in the README, which
+   GitHub does not show, or the text between `<!-- site-description -->` and
+   `<!-- /site-description -->`, which GitHub shows;
 2. otherwise the first prose paragraph of the README, skipping headings,
    badges, images, quotes, lists, tables, code and HTML;
 3. otherwise the repository description on GitHub.
 
 Markdown is reduced to plain text and shortened to 240 characters (130 in the
 hero) at a sentence or word boundary. To set the text explicitly, add to the
-README:
+README either of:
 
 ```markdown
+<!-- site-description: One or two sentences, hidden on GitHub. -->
+
 <!-- site-description -->
-One or two sentences about the repository.
+One or two sentences, also shown on GitHub.
 <!-- /site-description -->
 ```
+
+The hidden form suits a README written in another language than the site.
 
 **Version**, in this order:
 
