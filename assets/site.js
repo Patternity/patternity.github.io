@@ -168,7 +168,37 @@ function microbots(root) {
   addEventListener('pagehide', event => { if (!event.persisted) engine.destroy(); });
 }
 
+// The team strip scrolls as a carousel only when the people do not fit; clones keep the loop seamless.
+function teamCarousel(marquee) {
+  const list = marquee.querySelector('.people');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let clones = [];
+  function update() {
+    for (const clone of clones) clone.remove();
+    clones = [];
+    marquee.classList.remove('is-moving');
+    const overflowing = list.scrollWidth > marquee.clientWidth + 1;
+    marquee.classList.toggle('is-overflowing', overflowing);
+    if (!overflowing || reduced.matches) return;
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    const width = list.scrollWidth + gap;
+    for (const item of [...list.children]) {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelector('a')?.setAttribute('tabindex', '-1');
+      list.append(clone);
+      clones.push(clone);
+    }
+    marquee.style.setProperty('--marquee-duration', Math.max(12, width / 40) + 's');
+    marquee.classList.add('is-moving');
+  }
+  new ResizeObserver(update).observe(marquee);
+  reduced.addEventListener('change', update);
+}
+
 if (hero) {
   engineeringGrid(hero);
   microbots(hero);
 }
+const marquee = document.querySelector('.team-strip .marquee');
+if (marquee) teamCarousel(marquee);
