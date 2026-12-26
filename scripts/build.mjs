@@ -2,6 +2,7 @@
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs [--readme REPOSITORY=PATH ...]
 // The token only raises the API rate limit. --readme previews a local README instead of the published one.
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -263,6 +264,8 @@ const landings = await Promise.all(ranked.filter(repository => repository.projec
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+// Folders under static/ are served as they are, for example temporary previews of other sites
+if (existsSync(path.join(root, 'static'))) await cp(path.join(root, 'static'), out, { recursive: true });
 await writeFile(path.join(out, 'index.html'), page);
 for (const landing of landings) {
   await mkdir(path.join(out, landing.slug));
