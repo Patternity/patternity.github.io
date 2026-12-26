@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patternity Treasury: presentation</title>
+<meta name="description" content="A desktop treasury for organizations on Dash. Funds are separated by project, and one recovery phrase restores the wallet and its published records.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patternity">
+<meta property="og:title" content="Patternity Treasury">
+<meta property="og:description" content="Funds separated by project, restored from one phrase. Preview v0.5.0 on testnet.">
+<meta property="og:url" content="https://patternity.dev/treasure-promo/">
+<meta property="og:image" content="https://patternity.dev/treasure-promo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b27">
+<link rel="canonical" href="https://patternity.dev/treasure-promo/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Onest; src: url(onest-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --night: #120f33; --deep: #0d0b27; --text: #f5f5fa; --soft: rgba(228,230,255,.76); --line: rgba(165,173,255,.18); --violet: #6b5cf0; --teal: #4fd1e0; --peri: #a5adff; --warn: #f5c26b; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--deep); color: var(--text); font: 17px/1.55 Onest, Arial, sans-serif; overflow-x: clip; }
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.shell { width: min(1180px, 100% - 40px); margin-inline: auto; }
+header { position: absolute; inset: 0 0 auto; z-index: 1; }
+header .shell { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+section { padding: clamp(64px, 9vw, 112px) 0; border-top: 1px solid var(--line); }
+.hero { border: 0; padding-top: 132px; background: radial-gradient(60rem 36rem at 88% 4%, rgba(107,92,240,.36), transparent 62%), radial-gradient(44rem 30rem at 6% 96%, rgba(79,209,224,.13), transparent 62%), linear-gradient(165deg, var(--night), #17134a 55%, var(--deep)); }
+h1 { font-size: clamp(2.35rem, 4.3vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; max-width: 17ch; }
+.name { margin-bottom: 14px; color: var(--peri); font-size: 1.15rem; font-weight: 600; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.14; letter-spacing: -.028em; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 1.06rem; font-weight: 600; }
+p, li, dd { color: var(--soft); }
+.lead { font-size: clamp(1.08rem, 1.6vw, 1.28rem); line-height: 1.5; max-width: 36rem; margin-top: 20px; }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 68px); align-items: center; }
+.row.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid rgba(255,255,255,.32); border-radius: 10px; font-weight: 600; text-decoration: none; }
+.button.main { background: #fff; border-color: #fff; color: #14122b; }
+.button:hover { border-color: #fff; } .button.main:hover { background: #e7e8ff; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 28px 70px rgba(3,2,20,.55); }
+figure.phone { max-width: 300px; margin-inline: auto; } figure.phone img { border-radius: 26px; }
+ul.plain { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 14px; }
+ul.plain li { padding-left: 20px; position: relative; } ul.plain li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--violet); clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%); }
+ul.plain strong { color: var(--text); font-weight: 600; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.5fr); align-items: center; margin-top: 44px; }
+.box { border: 1px solid var(--line); border-radius: 14px; background: rgba(165,173,255,.06); padding: 24px 26px; } .box p { margin-top: 6px; }
+.box.key { border-color: var(--violet); background: rgba(107,92,240,.18); }
+.link { height: 2px; background: var(--violet); position: relative; } .link::after { content: ""; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left-color: var(--violet); border-right: 0; }
+.stack { display: grid; gap: 14px; }
+.note { margin-top: 26px; max-width: 52rem; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(28px, 6vw, 84px); margin-top: 40px; } .cols p { margin-top: 6px; }
+dl { margin-top: 36px; border-top: 1px solid var(--line); } dl > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); } dt { font-weight: 600; }
+.warn { color: var(--warn); }
+.example { padding: 18px 0 0; font-size: 14px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; } footer .shell { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+@media screen and (max-width: 860px) {
+  .row, .row.flip { grid-template-columns: minmax(0, 1fr); } .row.flip > .text { order: -1; }
+  .flow { grid-template-columns: minmax(0, 1fr); } .link { width: 2px; height: 34px; margin-left: 40px; } .link::after { right: -4px; top: auto; bottom: 0; border: 5px solid transparent; border-top-color: var(--violet); border-bottom: 0; }
+  .cols { grid-template-columns: minmax(0, 1fr); } dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { font-size: 16px; } header, footer { display: none; } .no-print { display: none !important; }
+  section, .hero { height: 720px; padding: 0; border: 0; display: grid; align-items: center; break-after: page; break-inside: avoid; overflow: hidden; background: linear-gradient(165deg, var(--night), var(--deep)); }
+  section:last-of-type { break-after: auto; }
+  figure img { box-shadow: none; } figure.phone { max-width: 280px; } h1 { font-size: 3.1rem; } h2 { font-size: 2.3rem; }
+  .flow { margin-top: 30px; } .cols { margin-top: 30px; gap: 22px 60px; } dl { margin-top: 24px; } dl > div { padding: 11px 0; }
+}
+</style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="https://patternity.dev/"><img src="mark.svg" alt="" width="28" height="28">Patternity</a><a class="no-print" href="patternity-treasury.pdf">PDF</a></div></header>
+<main>
+<section class="hero"><div class="shell row">
+  <div class="text">
+    <p class="name">Patternity Treasury</p>
+    <h1>One treasury for all projects of an organization</h1>
+    <p class="lead">Patternity Treasury is a desktop application for Dash. It keeps the funds of each project apart, and one recovery phrase brings back the wallet and its published records.</p>
+    <div class="actions no-print"><a class="button main" href="#status">Status and access</a><a class="button" href="https://tv.patternity.dev/">Open the viewer</a></div>
+  </div>
+  <figure><img src="overview.webp" width="1860" height="1162" alt="Overview: the total balance, its history, recent transactions and the balance of each project"></figure>
+</div></section>
+
+<section><div class="shell row flip">
+  <figure><img src="project.webp" width="1860" height="1162" loading="lazy" alt="Page of the project Community grants with its balance and payments"></figure>
+  <div class="text">
+    <h2>Each project has its own account</h2>
+    <p class="lead">Coins and change stay in the account of the project. A payment that combines projects needs an explicit confirmation.</p>
+    <ul class="plain">
+      <li><strong>History in words.</strong> Every payment has the other side, a category and a note.</li>
+      <li><strong>Reports.</strong> Balances, payments and funding are exported to CSV.</li>
+      <li><strong>Names.</strong> A project can register its own <span style="white-space:nowrap">.dash</span> name.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="shell row">
+  <div class="text">
+    <h2>It is visible where the money came from</h2>
+    <p class="lead">Every funding source gets an address of its own, so what arrives there is counted for that source without manual sorting.</p>
+    <ul class="plain">
+      <li>Dash DAO proposals and external grants</li>
+      <li>Donations and investments</li>
+      <li>Client payments and transfers between projects</li>
+    </ul>
+  </div>
+  <figure><img src="funding.webp" width="1860" height="1162" loading="lazy" alt="List of funding sources with type, project and received amount"></figure>
+</div></section>
+
+<section><div class="shell row flip">
+  <figure><img src="payment.webp" width="1600" height="1267" loading="lazy" alt="Review of a payment before it is signed: recipient, project, fee, total and note"></figure>
+  <div class="text">
+    <h2>A payment is checked before it is signed</h2>
+    <p class="lead">The review shows who gets the money, which project pays and the fee. The signature is made on this computer.</p>
+    <ul class="plain">
+      <li><strong>Contacts.</strong> An address that only resembles a known one gets a warning.</li>
+      <li><strong>Unclear result.</strong> The same signed transaction is repeated, never a second payment.</li>
+      <li><strong>Optional PIN.</strong> Four digits for one session, with a spending limit.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="shell">
+  <h2>The phrase restores more than the coins</h2>
+  <div class="flow">
+    <div class="box key"><h3>Recovery phrase</h3><p>12 or 24 words, written on paper. All keys are derived from it.</p></div>
+    <div class="link" aria-hidden="true"></div>
+    <div class="stack">
+      <div class="box"><h3>Dash Core: the money</h3><p>Balances, payments and addresses of every project account.</p></div>
+      <div class="box"><h3>Dash Platform: the records</h3><p>Projects, labels, notes, funding sources and contacts, encrypted before they leave the computer.</p></div>
+    </div>
+  </div>
+  <p class="note">There is no server of Patternity between them, no account to register and no telemetry. Records that were not published yet are restored only from a backup file. The number of records, their approximate size and the time of changes are public.</p>
+</div></section>
+
+<section><div class="shell row">
+  <div class="text">
+    <h2>Others can look without being able to pay</h2>
+    <p class="lead">A link opens the treasury for reading in a browser, on a computer or a phone. This is a trial that works on testnet.</p>
+    <ul class="plain">
+      <li><strong>Private links.</strong> One for each person, closed one by one.</li>
+      <li><strong>Public mode.</strong> One permanent link for an organization that wants open books.</li>
+      <li><strong>No payment keys.</strong> A link holds none, and it does not show contacts.</li>
+    </ul>
+    <p class="note">A closed link stops opening. Someone who opened it earlier may have kept the keys for reading.</p>
+  </div>
+  <figure class="phone"><img src="phone.webp" width="780" height="1600" loading="lazy" alt="The viewer on a phone with the balance and its history"></figure>
+</div></section>
+
+<section><div class="shell">
+  <h2>How it protects the funds</h2>
+  <div class="cols">
+    <div><h3>The keys stay on the computer</h3><p>The phrase is encrypted with the master password. Payments are signed outside of the window that shows the interface.</p></div>
+    <div><h3>The data source is not trusted</h3><p>Coins are compared with their original transactions before signing. Contradictory balances are shown with a warning.</p></div>
+    <div><h3>Dust is set aside</h3><p>Very small coins from strangers are not spent, so they can not be used to link addresses.</p></div>
+    <div><h3>Findings are written down</h3><p>The author and another AI model reviewed the code. Confirmed problems were fixed and listed, most with a test that failed before the fix.</p></div>
+  </div>
+  <p class="note warn">This is not an independent audit. Until there is one, do not keep significant funds in the application.</p>
+</div></section>
+
+<section id="status"><div class="shell">
+  <h2>Status on 27 December 2026</h2>
+  <dl>
+    <div><dt>Version</dt><dd>v0.5.0, preview, for Windows, macOS and Linux</dd></div>
+    <div><dt>Testnet</dt><dd>All functions work. Its coins have no value</dd></div>
+    <div><dt>Mainnet</dt><dd>Payments and local records exist but were not tested with real funds. Publishing of records and links are not available</dd></div>
+    <div><dt>Not included</dt><dd>Hardware wallets, multisignature, blockchains other than Dash</dd></div>
+    <div><dt>Price</dt><dd>Free, without service fees. The network fee remains</dd></div>
+    <div><dt>Access</dt><dd>The repository and the packages are not public yet. Ask for them at <a href="mailto:hello@patternity.org">hello@patternity.org</a></dd></div>
+  </dl>
+  <p class="example">The screenshots show the interface of v0.5.0 with example data. Meridian Foundation, its projects and amounts are invented.</p>
+</div></section>
+</main>
+<footer><div class="shell"><span>© Patternity</span><a href="https://patternity.dev/">patternity.dev</a></div></footer>
+</body>
+</html>
