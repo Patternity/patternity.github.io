@@ -34,7 +34,8 @@
 <link rel="icon" href="../assets/brand/dash-d-rounded-square.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=9374551dbb">
+<link rel="stylesheet" href="../assets/css/style.css?v=16cbabc6b9">
+<script src="../assets/js/theme.js?v=1ec47a93c4"></script>
 <style>
 :root { --label-faq: "Häufige Frage: "; }
 @page {
@@ -46,7 +47,7 @@
 </style>
 </head>
 <body>
-<div style="background:#fff6e2;color:#6b4a00;border-bottom:1px solid #f0d9a6;padding:10px 16px;font:600 14px/1.45 system-ui,sans-serif;text-align:center">Draft for discussion, not published. The live page: <a href="https://dashabc.page/de/" style="color:#0a67a5">dashabc.page/de/</a></div>
+<div style="background:#fff6e2;color:#6b4a00;border-bottom:1px solid #f0d9a6;padding:10px 16px;font:600 14px/1.45 system-ui,sans-serif;text-align:center">Test version: dark theme (switch in the top bar) and a new intro in Russian, not published yet. The live page: <a href="https://dashabc.page/de/" style="color:#0a67a5">dashabc.page/de/</a></div>
 <a class="skip-link" href="#intro">Zum Inhalt</a>
 
 <header class="topbar">
@@ -55,6 +56,10 @@
   </button>
   <a class="topbar-brand" href="#top"><img class="mark" src="../assets/brand/blue-d.svg" alt="Dash" width="28" height="28"><span class="full">DashABC</span></a>
   <span class="topbar-spacer"></span>
+  <button class="btn btn-ghost theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dunkles Design" title="Dunkles Design" hidden>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </button>
   <a class="btn btn-ghost topbar-faucet" href="faucet/" data-goatcounter-click="faucet-nav">Faucet</a>
   <details class="lang-switch"><summary class="btn btn-ghost" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>DE</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a></li><li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="../it/" hreflang="it" lang="it">Italiano</a></li><li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li></ul></details>
   <a class="btn btn-ghost topbar-pdf" href="https://dashabc.page/downloads/dashabc-de.pdf" download data-goatcounter-click="pdf-de" aria-label="PDF herunterladen">
@@ -1107,6 +1112,6 @@
 </footer>
 
 <script src="../assets/js/main.js?v=4bad861f68"></script>
-<script type="module" src="../assets/js/microbots.js?v=7457da9017"></script>
+<script type="module" src="../assets/js/microbots.js?v=c680cbee61"></script>
 </body>
 </html>
