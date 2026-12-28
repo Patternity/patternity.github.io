@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#17134a"/>
-  <path fill="#f5f5fa" d="M12 35 19 33 32 20H78V30H55V81H45V30H36L19 42Z"/>
-  <path fill="#4fd1e0" d="M59 71H66L73 64 80 71 70 81H59Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect fill="#201A4A" height="128" id="Background" width="128"/>
+  <path d="M15.667 46L25 43.333L42.333 26H104V38H70V102H58V38H42.333L25 55.333Z" fill="#F5F5FA" id="T"/>
+  <path d="M76 90H87.029437L99.514719 77.514719L108 86L92 102H76Z" fill="#4FD1E0" id="Accent"/>
 </svg>
