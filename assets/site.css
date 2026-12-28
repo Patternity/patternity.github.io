@@ -89,17 +89,22 @@ p, li { color: var(--muted); }
 .hero > * { min-width: 0; }
 .hero h1 { color: var(--on-night); font-size: clamp(2.3rem, 4.1vw, 3.6rem); }
 .hero .lead { max-width: 36rem; color: var(--on-night-muted); }
-.engineering-grid::after {
+.engineering-grid::after, .grid-layer {
   content: ""; position: absolute; inset-block: 0; left: 50%; z-index: -1; width: 100vw; transform: translateX(-50%); pointer-events: none;
+  mask-image: radial-gradient(ellipse at 70% 45%, #000 14%, #000b 45%, transparent 90%);
+}
+.engineering-grid::after, .grid-layer i {
   background-image:
     linear-gradient(rgba(165, 173, 255, .07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(165, 173, 255, .07) 1px, transparent 1px),
     linear-gradient(rgba(165, 173, 255, .13) 1px, transparent 1px),
     linear-gradient(90deg, rgba(165, 173, 255, .13) 1px, transparent 1px);
   background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
-  background-position: var(--grid-x, 0px) var(--grid-y, 0px);
-  mask-image: radial-gradient(ellipse at 70% 45%, #000 14%, #000b 45%, transparent 90%);
 }
+/* The moving grid: one cell larger than the block, it moves within a cell and starts over. */
+.grid-layer { overflow: hidden }
+.grid-layer i { position: absolute; inset: -128px 0 0 -128px; will-change: transform }
+.engineering-grid[data-grid-layer]::after { content: none }
 
 /* Specification stack: glass cards inside EngiScrolls corner marks. */
 .stack { margin: 0; }
@@ -302,7 +307,6 @@ footer a { color: #fff; font-weight: 500; }
   .status div { grid-template-columns: 1fr; gap: .1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .engineering-grid::after { background-position: 0 0; }
   .frame::before { animation: none; content: none; }
   .stack-cards { transform: none; }
 }
