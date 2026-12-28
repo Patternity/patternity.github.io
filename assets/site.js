@@ -6,15 +6,42 @@ import {
 
 const hero = document.querySelector('.hero');
 
+const FOLLOW_MS = 60;
+// Slower at first, so the grid does not jump to a mouse that has just come in.
+const ENTER_MS = 200;
+const ENTER_FADE_MS = 160;
+// The fastest glide after the mouse has left, in pixels a millisecond.
+const MAX_GLIDE = .04;
+// The grid repeats every 128px.
+const CELL = 128;
+const wrap = value => ((value % CELL) + CELL) % CELL;
+const limit = value => Math.min(Math.max(value, -MAX_GLIDE), MAX_GLIDE);
+
 // Engineering grid, ported from EngiScrolls useEngineeringGrid (same easing and drift constants).
 function engineeringGrid(surface) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
-  const g = { frame: 0, previous: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, pointer: null };
+  const g = { frame: 0, previous: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, inside: 0, pointer: null };
+  let layer;
+  let lines;
+
+  // The moving grid is a layer of its own: a transform repaints nothing, a background position
+  // repaints the whole block on every frame. The style sheet draws the still grid without it.
+  function raise() {
+    if (layer) return;
+    layer = document.createElement('span');
+    layer.className = 'grid-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    lines = document.createElement('i');
+    layer.append(lines);
+    surface.append(layer);
+    surface.dataset.gridLayer = '';
+  }
 
   function animate(time) {
     g.frame = 0;
     const elapsed = g.previous ? Math.min(time - g.previous, 50) : 16;
-    const followTime = 180;
+    g.inside += elapsed;
+    const followTime = FOLLOW_MS + ENTER_MS * Math.exp(-g.inside / ENTER_FADE_MS);
     const driftTime = 480;
     const easing = 1 - Math.exp(-elapsed / followTime);
     const driftEasing = 1 - Math.exp(-elapsed / driftTime);
@@ -36,8 +63,7 @@ function engineeringGrid(surface) {
     g.followY = (g.ty - g.y) / followTime;
     surface.style.setProperty('--hero-x', g.x + 'px');
     surface.style.setProperty('--hero-y', g.y + 'px');
-    surface.style.setProperty('--grid-x', (g.gx + g.x) + 'px');
-    surface.style.setProperty('--grid-y', (g.gy + g.y) + 'px');
+    if (lines) lines.style.transform = `translate3d(${wrap(g.gx + g.x)}px, ${wrap(g.gy + g.y)}px, 0)`;
     const active = moving || g.drifting || Math.hypot(g.driftX, g.driftY) > .0001;
     g.previous = active ? time : 0;
     if (active) g.frame = requestAnimationFrame(animate);
@@ -45,11 +71,14 @@ function engineeringGrid(surface) {
 
   surface.addEventListener('pointermove', event => {
     if (!motion.matches || event.pointerType !== 'mouse') return;
+    raise();
     if (g.pointer) {
       const mx = event.clientX - g.pointer.x;
       const my = event.clientY - g.pointer.y;
       const distance = Math.hypot(mx, my);
       if (distance >= 2) { g.dx = mx / distance; g.dy = my / distance; }
+    } else {
+      g.inside = 0;
     }
     g.pointer = { x: event.clientX, y: event.clientY };
     g.drifting = false;
@@ -62,8 +91,8 @@ function engineeringGrid(surface) {
   surface.addEventListener('pointerleave', () => {
     if (!motion.matches) return;
     g.pointer = null;
-    g.driftX += g.followX;
-    g.driftY += g.followY;
+    g.driftX = limit(g.driftX + g.followX);
+    g.driftY = limit(g.driftY + g.followY);
     g.followX = g.followY = 0;
     g.drifting = g.dx !== 0 || g.dy !== 0;
     g.tx = g.x;
@@ -74,7 +103,10 @@ function engineeringGrid(surface) {
   motion.addEventListener('change', () => {
     cancelAnimationFrame(g.frame);
     Object.assign(g, { frame: 0, previous: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, pointer: null });
-    for (const property of ['--grid-x', '--grid-y', '--hero-x', '--hero-y']) surface.style.removeProperty(property);
+    layer?.remove();
+    layer = lines = undefined;
+    delete surface.dataset.gridLayer;
+    for (const property of ['--hero-x', '--hero-y']) surface.style.removeProperty(property);
   });
 }
 
